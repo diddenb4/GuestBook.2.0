@@ -1,0 +1,60 @@
+﻿@model GuestBook._2._0.Models.GuestbookViewModel
+
+@{
+    ViewData["Title"] = "Guestbook Home";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h2 class="mb-4">Guestbook Messages</h2>
+
+            @if (Model.Entries.Any())
+            {
+                @foreach (var entry in Model.Entries)
+                {
+                    <div class="card mb-3 shadow-sm border-primary">
+                        <div class="card-body">
+                            <h5 class="card-title">@entry.Name</h5>
+                            <p class="card-text">@entry.Message</p>
+                            <p class="card-text text-end">
+                                <small class="text-muted">@entry.CreatedDate.ToString("MMM dd, yyyy h:mm tt")</small>
+                            </p>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted italic">No messages yet. Be the first to say hello!</p>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <div class="sticky-top" style="top: 20px;">
+                <div class="card bg-light p-3">
+                    <h4>Leave a Message</h4>
+                    <form asp-action="Index" method="post">
+                        <div class="mb-3">
+                            <label asp-for="NewEntry.Name" class="form-label font-weight-bold">Name</label>
+                            <input asp-for="NewEntry.Name" class="form-control" placeholder="Your name" />
+                            <span asp-validation-for="NewEntry.Name" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="NewEntry.Message" class="form-label font-weight-bold">Message</label>
+                            <textarea asp-for="NewEntry.Message" class="form-control" rows="4" placeholder="Type your message here..."></textarea>
+                            <span asp-validation-for="NewEntry.Message" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Submit Post</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
